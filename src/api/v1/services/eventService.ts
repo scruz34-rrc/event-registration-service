@@ -25,3 +25,10 @@ export interface PopularityResponse extends Event {
     popularityScore: number;
     popularityTier: number;
 }
+
+export interface HealthStatus {
+    status: string;
+    uptime: number;
+    timestamp: string;
+    version: string;
+}
