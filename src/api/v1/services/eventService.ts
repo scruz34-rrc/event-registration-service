@@ -19,3 +19,9 @@ export interface UpdateEventData {
     date?: string;
     capacity?: string;
 }
+
+export interface PopularityResponse extends Event {
+    spotsRemaining: number;
+    popularityScore: number;
+    popularityTier: number;
+}
