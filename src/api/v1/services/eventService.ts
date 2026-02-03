@@ -7,3 +7,9 @@ export interface Event {
     capacity: number;
     registrationCount: number;
 }
+
+export interface CreateEventData {
+    name: string;
+    date: string;
+    capacity: number;
+}
