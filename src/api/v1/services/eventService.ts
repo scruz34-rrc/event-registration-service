@@ -13,3 +13,9 @@ export interface CreateEventData {
     date: string;
     capacity: number;
 }
+
+export interface UpdateEventData {
+    name?: string;
+    date?: string;
+    capacity?: string;
+}
