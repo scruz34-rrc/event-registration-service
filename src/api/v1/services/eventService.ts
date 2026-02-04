@@ -64,3 +64,18 @@ const calculatePopularityScore = (registrationCount: number, capacity: number): 
     const score = (registrationCount / capacity) * 100;
     return Math.round(score * 10) / 10;
 };
+
+const getPopularityTier = (score: number): string => {
+    const popularityTier =
+    score >= 90
+        ? "Hot"
+    : score >= 70
+        ? "Popular"
+    : score >= 50
+        ? "Moderate"
+    : score >= 25
+        ? "Building"
+    : "New"
+
+    return popularityTier;
+};
