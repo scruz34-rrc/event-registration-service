@@ -97,3 +97,15 @@ export const createEvent = (eventData: CreateEventData): Event => {
     events.push(newEvent);
     return newEvent;
 };
+
+export const updateEvent = (id: number, updateData: UpdateEventData): Event | undefined => {
+    const eventIndex = events.findIndex(event => event.id === id);
+    if (eventIndex === -1) return undefined;
+
+    events[eventIndex] = {
+        ...events[eventIndex],
+        ...updateData
+    } as Event;
+
+    return events[eventIndex];
+}
