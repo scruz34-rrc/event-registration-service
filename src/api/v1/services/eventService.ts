@@ -109,3 +109,9 @@ export const updateEvent = (id: number, updateData: UpdateEventData): Event | un
 
     return events[eventIndex];
 }
+
+export const deleteEvent = (id: number): boolean => {
+    const initialLength = events.length;
+    events = events.filter(event => event.id != id);
+    return events.length < initialLength;
+};
