@@ -23,7 +23,7 @@ export interface UpdateEventData {
 export interface PopularityResponse extends Event {
     spotsRemaining: number;
     popularityScore: number;
-    popularityTier: number;
+    popularityTier: string;
 }
 
 export interface HealthStatus {
@@ -115,3 +115,22 @@ export const deleteEvent = (id: number): boolean => {
     events = events.filter(event => event.id != id);
     return events.length < initialLength;
 };
+
+export const calculateEventPopularity = (id: number): PopularityResponse | undefined => {
+    const event = getEventById(id);
+    if(!event) return undefined;
+
+    const popularityScore = calculatePopularityScore(
+        event.registrationCount,
+        event.capacity
+    );
+    const popularityTier = getPopularityTier(popularityScore);
+    const spotsRemaining = event.capacity - event.registrationCount;
+
+    return {
+        ...event,
+        spotsRemaining,
+        popularityScore,
+        popularityTier
+    }
+}
