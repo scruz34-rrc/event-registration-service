@@ -56,3 +56,11 @@ let events: Event[] = [
         registrationCount: 30
     }
 ];
+
+let nextId = 4;
+
+const calculatePopularityScore = (registrationCount: number, capacity: number): number => {
+    if (capacity === 0) return 0;
+    const score = (registrationCount / capacity) * 100;
+    return Math.round(score * 10) / 10;
+};
