@@ -79,3 +79,21 @@ const getPopularityTier = (score: number): string => {
 
     return popularityTier;
 };
+
+export const getAllEvents = (): Event[] => {
+    return [...events];
+};
+
+export const getEventById = (id: number): Event | undefined => {
+    return events.find(event => event.id === id);
+};
+
+export const createEvent = (eventData: CreateEventData): Event => {
+    const newEvent: Event = {
+        id: nextId++,
+        ...eventData,
+        registrationCount: 0
+    };
+    events.push(newEvent);
+    return newEvent;
+};
