@@ -134,3 +134,17 @@ export const calculateEventPopularity = (id: number): PopularityResponse | undef
         popularityTier
     }
 }
+
+export const getHealthStatus = (): {
+    status: string;
+    uptime: number;
+    timestamp: string;
+    version: string
+} => {
+    return {
+        status: "OK",
+        uptime: process.uptime(),
+        timestamp: new Date().toISOString(),
+        version: "1.0.0"
+    };
+};
